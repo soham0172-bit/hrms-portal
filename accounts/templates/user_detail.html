@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Employee Details{% endblock %}
+
+{% block extra_css %}
+    .page{
+        max-width:720px;
+        margin:0 auto;
+    }
+
+    .detail-card{
+        background:white;
+        border:1px solid #e5e7eb;
+        border-radius:8px;
+        padding:24px;
+        box-shadow:0 8px 24px rgba(15,23,42,0.06);
+    }
+
+    h1{
+        margin:0 0 18px;
+        font-size:30px;
+        font-weight:650;
+    }
+
+    p{
+        margin:10px 0;
+        color:#374151;
+    }
+
+    strong{
+        color:#111827;
+    }
+
+    .link{
+        display:inline-block;
+        margin-top:20px;
+        color:#4f46e5;
+        font-size:14px;
+        font-weight:650;
+    }
+{% endblock %}
+
+{% block content %}
+    <div class="page">
+        <section class="detail-card">
+            <h1>{{ name }}</h1>
+
+            <p><strong>Role:</strong> {{ role }}</p>
+            <p><strong>Email:</strong> {{ email }}</p>
+            <p><strong>Department:</strong> {{ department }}</p>
+
+            <a href="/users/" class="link">Back to Users</a>
+        </section>
+    </div>
+{% endblock %}

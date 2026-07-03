@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block extra_css %}
+    .page{
+        max-width:920px;
+        margin:0 auto;
+    }
+
+    .topbar{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:16px;
+        margin-bottom:24px;
+    }
+
+    h1{
+        margin:0 0 8px;
+        font-size:30px;
+        font-weight:650;
+    }
+
+    p{
+        margin:0;
+        color:#6b7280;
+        font-size:15px;
+    }
+
+    .table-wrap{
+        overflow-x:auto;
+        background:white;
+        border:1px solid #e5e7eb;
+        border-radius:8px;
+        box-shadow:0 8px 24px rgba(15,23,42,0.06);
+    }
+
+    table{
+        width:100%;
+        border-collapse:collapse;
+    }
+
+    th,
+    td{
+        padding:14px 16px;
+        text-align:left;
+        border-bottom:1px solid #e5e7eb;
+        font-size:14px;
+    }
+
+    th{
+        color:#6b7280;
+        font-weight:650;
+        background:#f9fafb;
+    }
+
+    tr:last-child td{
+        border-bottom:none;
+    }
+
+    .status{
+        background:#eef2ff;
+        color:#4338ca;
+        border-radius:999px;
+        padding:7px 10px;
+        font-size:13px;
+        font-weight:650;
+        white-space:nowrap;
+    }
+
+    @media (max-width:640px){
+        .topbar{
+            align-items:flex-start;
+            flex-direction:column;
+        }
+
+        h1{
+            font-size:26px;
+        }
+    }
+{% endblock %}
+
+{% block content %}
+    <div class="page">
+        <div class="topbar">
+            <div>
+                <h1>{{ title }}</h1>
+                <p>{{ summary }}</p>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Details</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                        <tr>
+                            <td>{{ item.name }}</td>
+                            <td>{{ item.detail }}</td>
+                            <td><span class="status">{{ item.status }}</span></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

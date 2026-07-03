@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Employees{% endblock %}
+
+{% block extra_css %}
+    .page{
+        max-width:900px;
+        margin:0 auto;
+    }
+
+    h1{
+        margin:0 0 22px;
+        font-size:30px;
+        font-weight:650;
+        color:#111827;
+    }
+
+    .table-wrap{
+        overflow-x:auto;
+        background:white;
+        border:1px solid #e5e7eb;
+        border-radius:8px;
+        box-shadow:0 8px 24px rgba(15,23,42,0.06);
+    }
+
+    table{
+        width:100%;
+        border-collapse:collapse;
+    }
+
+    th,
+    td{
+        padding:14px 16px;
+        text-align:left;
+        border-bottom:1px solid #e5e7eb;
+        font-size:14px;
+    }
+
+    th{
+        color:#6b7280;
+        font-weight:650;
+        background:#f9fafb;
+    }
+
+    tr:last-child td{
+        border-bottom:none;
+    }
+
+    .link{
+        color:#4f46e5;
+        font-weight:650;
+    }
+{% endblock %}
+
+{% block content %}
+    <div class="page">
+        <h1>Employees</h1>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Role</th>
+                        <th>Department</th>
+                        <th>Email</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Rahul Sharma</td>
+                        <td>Software Engineer</td>
+                        <td>IT</td>
+                        <td>rahul@gmail.com</td>
+                        <td><a href="/user/1/" class="link">Open</a></td>
+                    </tr>
+                    <tr>
+                        <td>Priya Singh</td>
+                        <td>HR Manager</td>
+                        <td>HR</td>
+                        <td>priya@gmail.com</td>
+                        <td><a href="/user/2/" class="link">Open</a></td>
+                    </tr>
+                    <tr>
+                        <td>Aman Verma</td>
+                        <td>Data Analyst</td>
+                        <td>Analytics</td>
+                        <td>aman@gmail.com</td>
+                        <td><a href="/user/3/" class="link">Open</a></td>
+                    </tr>
+                    <tr>
+                        <td>Neha Gupta</td>
+                        <td>Project Manager</td>
+                        <td>Management</td>
+                        <td>neha@gmail.com</td>
+                        <td><a href="/user/4/" class="link">Open</a></td>
+                    </tr>
+                    <tr>
+                        <td>Rohit Kumar</td>
+                        <td>UI Designer</td>
+                        <td>Design</td>
+                        <td>rohit@gmail.com</td>
+                        <td><a href="/user/5/" class="link">Open</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

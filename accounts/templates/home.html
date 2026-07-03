@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}HRMS Dashboard{% endblock %}
+
+{% block extra_css %}
+    .content h1{
+        margin:0;
+        font-size:28px;
+        font-weight:650;
+        color:#111827;
+    }
+
+    .cards{
+        display:grid;
+        grid-template-columns:repeat(auto-fit, minmax(170px, 190px));
+        gap:16px;
+        margin-top:22px;
+    }
+
+    .card-link{
+        display:block;
+    }
+
+    .card{
+        width:100%;
+        background:white;
+        padding:16px;
+        border-radius:8px;
+        border:1px solid #e5e7eb;
+        box-shadow:0 8px 24px rgba(15,23,42,0.06);
+        transition:transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover{
+        transform:translateY(-2px);
+        border-color:#c7d2fe;
+        box-shadow:0 14px 28px rgba(15,23,42,0.1);
+    }
+
+    .card h3{
+        margin:0 0 12px;
+        font-size:14px;
+        font-weight:600;
+        color:#6b7280;
+    }
+
+    .card h2{
+        margin:0;
+        font-size:26px;
+        font-weight:700;
+        color:#111827;
+    }
+{% endblock %}
+
+{% block content %}
+    <h1>HR Screening Dashboard</h1>
+
+    <div class="cards">
+        <a href="/section/vacancies/" class="card-link">
+            <div class="card">
+                <h3>Open Vacancies</h3>
+                <h2>17</h2>
+            </div>
+        </a>
+
+        <a href="/applications/" class="card-link">
+            <div class="card">
+                <h3>Applications</h3>
+                <h2>{{ total_applications }}</h2>
+            </div>
+        </a>
+
+        <a href="/section/interviews/" class="card-link">
+            <div class="card">
+                <h3>Interviews</h3>
+                <h2>2</h2>
+            </div>
+        </a>
+
+        <a href="/section/onboarding/" class="card-link">
+            <div class="card">
+                <h3>Onboarded</h3>
+                <h2>2</h2>
+            </div>
+        </a>
+
+        <a href="/users/" class="card-link">
+            <div class="card">
+                <h3>Total Users</h3>
+                <h2>{{ total_users }}</h2>
+            </div>
+        </a>
+    </div>
+{% endblock %}
